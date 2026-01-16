@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="NextMove 生物玄学融合研究报告：探讨八字时间算法与基因物质代码的深层统一场论。">
-    <meta name="author" content="NextMove 观棋丙丁">
     <title>Bio-Meta Convergence Report | NextMove 观棋丙丁</title>
     
-    <!-- Mermaid JS for Charts -->
+    <!-- Mermaid JS -->
     <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
         mermaid.initialize({ 
@@ -35,9 +34,7 @@
             --border: #E0E0E0;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             font-family: 'Noto Serif SC', serif;
@@ -135,14 +132,6 @@
             border-bottom: 1px solid #f0f0f0;
             padding-bottom: 10px;
         }
-        
-        h4 {
-            font-size: 1.15rem;
-            margin-top: 25px;
-            margin-bottom: 10px;
-            color: var(--accent);
-            font-weight: 600;
-        }
 
         p {
             margin-bottom: 20px;
@@ -151,58 +140,89 @@
             text-align: justify;
         }
         
-        ul, ol {
-            margin-bottom: 25px;
-            padding-left: 20px;
-            color: var(--text-sub);
+        ul, ol { margin-bottom: 25px; padding-left: 20px; color: var(--text-sub); }
+        li { margin-bottom: 10px; }
+
+        /* Matrix Specific Styles */
+        .matrix-container {
+            position: relative;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 700px;
+        }
+
+        .matrix-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 4px;
+            background-color: var(--accent);
+            border: 2px solid var(--accent);
+            border-radius: 4px;
+        }
+
+        .axis-label {
+            position: absolute;
+            font-family: 'Inter', sans-serif;
+            font-weight: bold;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            white-space: nowrap;
         }
         
-        li {
-            margin-bottom: 10px;
-        }
+        .axis-y-top { top: -25px; left: 50%; transform: translateX(-50%); }
+        .axis-y-bottom { bottom: -25px; left: 50%; transform: translateX(-50%); }
+        .axis-x-left { left: -30px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; }
+        .axis-x-right { right: -30px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: center; }
 
-        /* Tables */
-        .table-responsive {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            margin: 30px 0;
-            font-size: 0.95rem;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+        .quadrant {
+            background-color: #fff;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
             overflow: hidden;
         }
 
-        th, td {
-            padding: 18px;
-            text-align: left;
-            vertical-align: top;
-            border-bottom: 1px solid var(--border);
+        .quadrant:hover { background-color: #F9FAFB; }
+        .quadrant::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: transparent;
+            transition: background 0.3s;
         }
+        .quadrant:hover::before { background: var(--highlight); }
+        .q1:hover { background-color: #F0F4F4; }
+        .q2:hover { background-color: #FFF8E1; }
 
-        th {
-            background-color: var(--accent);
-            color: #fff;
-            font-weight: 500;
-            font-family: 'Inter', sans-serif;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
+        .quad-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 5px; color: var(--accent); }
+        .quad-desc { font-size: 0.85rem; color: var(--text-sub); line-height: 1.4; }
+        .icon { font-size: 1.8rem; margin-bottom: 10px; opacity: 0.8; }
 
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:nth-child(even) {
+        /* Detail Box for Matrix */
+        .detail-box {
+            margin-top: 30px;
+            padding: 30px;
             background-color: #FAFAFA;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            border: 1px solid #eee;
         }
+        .detail-title { font-weight: bold; color: var(--accent); margin-bottom: 15px; font-size: 1.1rem; }
+        .analogy-text { font-family: 'Inter', sans-serif; color: var(--text-sub); font-size: 0.95rem; }
 
-        /* Highlights & Components */
+        /* Other Components */
         .formula-box {
             background: linear-gradient(135deg, var(--accent) 0%, #3A4A4A 100%);
             color: #fff;
@@ -213,34 +233,16 @@
             font-family: 'Inter', sans-serif;
             margin: 40px 0;
             box-shadow: 0 10px 30px rgba(77, 94, 94, 0.2);
-            position: relative;
-        }
-        
-        .formula-box::before {
-            content: "THE FORMULA";
-            position: absolute;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.7rem;
-            opacity: 0.5;
-            letter-spacing: 2px;
         }
 
         .tag {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-right: 6px;
-            vertical-align: middle;
+            display: inline-block; padding: 3px 8px; border-radius: 4px;
+            font-size: 0.75rem; font-weight: 600; margin-right: 6px;
             font-family: 'Inter', sans-serif;
         }
         .tag-gene { background-color: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; }
         .tag-bazi { background-color: #FFF3E0; color: #EF6C00; border: 1px solid #FFE0B2; }
 
-        /* Case Study Box */
         .case-study {
             border-left: 4px solid var(--accent);
             background-color: #F9FBFB;
@@ -248,48 +250,33 @@
             border-radius: 0 8px 8px 0;
             margin-top: 30px;
         }
-        
-        .case-study h3 {
-            margin-top: 0;
-            border-bottom: none;
-            color: var(--accent);
-        }
 
         .highlight-alert {
-            color: #C62828;
-            font-weight: bold;
-            background-color: #FFEBEE;
-            padding: 2px 6px;
-            border-radius: 3px;
+            color: #C62828; font-weight: bold; background-color: #FFEBEE;
+            padding: 2px 6px; border-radius: 3px;
         }
 
-        /* Mermaid container */
-        .mermaid {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            margin: 30px 0;
+        /* Responsive Tables */
+        .table-responsive { overflow-x: auto; }
+        table {
+            width: 100%; border-collapse: separate; border-spacing: 0;
+            margin: 30px 0; font-size: 0.95rem;
+            border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
         }
+        th, td { padding: 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+        th { background-color: var(--accent); color: #fff; font-weight: 500; font-family: 'Inter', sans-serif; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #FAFAFA; }
 
-        /* Footer */
         footer {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--text-sub);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border);
-            background-color: #fff;
-        }
-        
-        footer p {
-            text-align: center;
+            text-align: center; padding: 60px 20px; color: var(--text-sub);
+            font-size: 0.9rem; border-top: 1px solid var(--border); background-color: #fff;
         }
 
         @media (max-width: 768px) {
             h1 { font-size: 1.8rem; }
             section { padding: 25px; }
-            .formula-box { font-size: 1.1rem; padding: 30px 20px; }
+            .axis-label { display: none; } /* Hide complicated labels on mobile */
         }
     </style>
 </head>
@@ -301,29 +288,28 @@
         <h1>生物玄学融合研究报告</h1>
         <div class="subtitle">Bio-Meta Convergence Report</div>
         <div class="meta-info">
-            编制单位：观棋丙丁战略实验室 &nbsp;|&nbsp; 议题：基因代码与时间算法的统一场论 &nbsp;|&nbsp; 2026 Edition
+            编制单位：观棋丙丁战略实验室 &nbsp;|&nbsp; 核心议题：基因代码与时间算法的统一场论
         </div>
     </div>
 </header>
 
 <div class="container">
 
-    <!-- 摘要 -->
+    <!-- 0. 摘要 -->
     <section>
-        <h2>0. 核心论断 (Executive Summary)</h2>
-        <p>人类长期以来通过两种截然不同的语言来解读生命：一种是<strong>基因（DNA）</strong>，它是基于物质和生化的微观语言；另一种是<strong>八字（Bazi）</strong>，它是基于能量和时间的宏观语言。</p>
+        <h2>0. 摘要 (Executive Summary)</h2>
+        <p>人类长期以来通过两种截然不同的语言来解读生命：一种是<strong>基因（DNA）</strong>，它是基于物质和生化的微观语言；另一种是<strong>命理（八字/Bazi）</strong>，它是基于能量和时间的宏观语言。</p>
         <p>本报告提出核心论断：<strong>基因与八字，是同一套“生命程序”在不同维度的投影。</strong></p>
         <ul>
-            <li><strong>基因</strong>决定了生命体的<strong>“结构极限”</strong>（硬件承载力）。</li>
-            <li><strong>八字</strong>揭示了生命体的<strong>“运行周期”</strong>（时间触发器）。</li>
+            <li><strong>基因 (硬件)：</strong> 决定了生命体的“结构极限”与“承载力”。</li>
+            <li><strong>八字 (软件)：</strong> 揭示了生命体的“运行周期”与“时间触发器”。</li>
         </ul>
-        <p>二者的结合，将开启“全息生命管理”的新纪元。</p>
+        <p>NextMove 致力于将二者结合，开启“全息生命管理”的新纪元。</p>
     </section>
 
-    <!-- 第一部分：先天信息的解码 -->
+    <!-- 1. 先天信息的解码 -->
     <section>
         <h2>1. 先天信息的解码：出厂设置的双重蓝图</h2>
-        <p>如果把人体比作一台超级计算机，八字是出厂设置的“性能参数”，基因是主板上的“电路设计”。</p>
         
         <h3>1.1 八字：能量维度的“功能蓝图” (Functional Blueprint)</h3>
         <p>八字是个体出生时刻宇宙天体引力、磁场、光照对人体瞬间的“能量刻录”。它不直接看器官，而是看<strong>“气”的分布</strong>。</p>
@@ -334,7 +320,6 @@
             <li><strong>性格底色 (Neuro-Archetype):</strong> 决定了神经系统的兴奋与抑制模式。<br>
                 <small class="text-sub">▶ 案例：“七杀格” → 对应高多巴胺、高睾酮水平，先天具有极强的攻击性与冒险冲动。</small>
             </li>
-            <li><strong>祖荫 (Ancestral Heritage):</strong> 年柱代表祖辈能量。实际上是对“家族遗传病史”或“家族长寿基因”的玄学表达。</li>
         </ul>
 
         <h3>1.2 基因：物质维度的“结构蓝图” (Structural Blueprint)</h3>
@@ -346,7 +331,6 @@
             <li><strong>代谢特征 (Metabolic Profile):</strong> 身体处理化学物质的效率。<br>
                 <small class="text-sub">▶ 案例：<i>ALDH2</i> 基因缺陷（喝酒脸红） → 乙醛脱氢酶活性低，无法有效代谢酒精毒素。</small>
             </li>
-            <li><strong>生理表型 (Phenotype):</strong> 身高上限、肌肉纤维类型（快肌/慢肌）。</li>
         </ul>
 
         <h3>1.3 优劣势对比总结</h3>
@@ -387,7 +371,7 @@
         </div>
     </section>
 
-    <!-- 第二部分：后天信息的演化 -->
+    <!-- 2. 后天信息的演化 -->
     <section>
         <h2>2. 后天信息的演化：触发与适应</h2>
         <p>生命不是静态的。八字提供了“天气预报”，基因记录了“房屋损耗”。</p>
@@ -424,30 +408,82 @@
             <li><strong>甲基化开关 (Methylation):</strong> 压力、饮食、情绪会给基因加锁或解锁。<br>
                 <small class="text-sub">▶ 案例：长期熬夜导致 <i>PER2</i>（生物钟基因）甲基化异常。这即是八字中“伤官见官”在微观层面的体现。</small>
             </li>
-            <li><strong>生物学年龄 (Biological Age):</strong> 通过端粒长度或甲基化时钟，测算身体的真实损耗。</li>
         </ul>
     </section>
 
-    <!-- 第三部分：融合带来的质变 -->
+    <!-- 3. 核心原理可视化 (NEW) -->
     <section>
-        <h2>3. 融合带来的质变：拆弹专家模型</h2>
-        <p>当我们将两者结合，我们就掌握了生命的终极公式：</p>
+        <h2>3. 核心原理可视化：命理与基因关系图谱</h2>
+        <p>为了直观解释为什么“同八字不同命”以及基因与八字如何解耦，我们构建了以下四象限模型。请点击不同象限查看深度解析。</p>
 
-        <div class="formula-box">
-            风险系数 = (先天基因缺陷分数) × (后天流年引爆系数)
+        <div class="matrix-container">
+            <div class="axis-label axis-y-top">八字相同 (Same Time)</div>
+            <div class="axis-label axis-y-bottom">八字不同 (Different Time)</div>
+            <div class="axis-label axis-x-left">基因相同 (Same DNA)</div>
+            <div class="axis-label axis-x-right">基因不同 (Different DNA)</div>
+
+            <div class="matrix-wrapper">
+                <!-- Q1 -->
+                <div class="quadrant q1" onclick="showDetail(1)">
+                    <div class="icon">👯‍♂️</div>
+                    <div class="quad-title">同卵双胞胎</div>
+                    <div class="quad-desc">硬件一致<br>软件时间表一致</div>
+                </div>
+                <!-- Q2 -->
+                <div class="quadrant q2" onclick="showDetail(2)">
+                    <div class="icon">👥</div>
+                    <div class="quad-title">时空孪生者</div>
+                    <div class="quad-desc">硬件迥异<br>软件时间表一致</div>
+                    <div style="margin-top:5px; font-size:0.7rem; color:#D4AF37;">★ NextMove 核心痛点</div>
+                </div>
+                <!-- Q3 -->
+                <div class="quadrant" onclick="showDetail(3)">
+                    <div class="icon">🧬</div>
+                    <div class="quad-title">克隆体悖论</div>
+                    <div class="quad-desc">硬件一致<br>软件时间表不同</div>
+                </div>
+                <!-- Q4 -->
+                <div class="quadrant" onclick="showDetail(4)">
+                    <div class="icon">🌍</div>
+                    <div class="quad-title">芸芸众生</div>
+                    <div class="quad-desc">硬件不同<br>软件时间表不同</div>
+                </div>
+            </div>
         </div>
 
+        <div id="detail-panel" class="detail-box">
+            <div class="detail-title">深度解析：手机与系统的隐喻 (The Metaphor)</div>
+            <div class="analogy-text">
+                <p><strong>基因 (Genes) 是手机硬件：</strong> 决定了你是 iPhone 15 Pro Max（身体好、智商高）还是 诺基亚 3310（身体硬朗但算力低）。</p>
+                <p><strong>八字 (Bazi) 是操作系统的时间轴：</strong> 决定了系统会在 2028 年运行“高负载游戏（七杀攻身）”。</p>
+                <hr style="border:0; border-top:1px dashed #ddd; margin:15px 0;">
+                <p><strong>当八字一样，但基因不同时（右上角象限）：</strong></p>
+                <p>时间到了 2028 年，命理程序下达指令：<strong>“运行高压任务！”</strong></p>
+                <ul>
+                    <li><strong>iPhone 用户（基因好/阶层高）：</strong> 手机发烫，耗电快，但依然流畅运行。 -> <strong>现实：工作压力大，但抗住了，事业升级。</strong></li>
+                    <li><strong>诺基亚用户（基因差/阶层低）：</strong> 无法运行，直接死机或爆炸。 -> <strong>现实：身体崩溃，突发恶疾，事业停摆。</strong></li>
+                </ul>
+                <div class="formula-box" style="margin:20px 0; font-size:1rem; padding:15px;">最终命运 = (基因承载力) × (八字运势压强)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 融合带来的质变 -->
+    <section>
+        <h2>4. 融合带来的质变：拆弹专家模型</h2>
+        <p>当我们将两者结合，我们就掌握了生命的终极公式。</p>
+
         <div class="case-study">
-            <h3>3.1 深度案例推演：肝脏风险的“双盲验证”</h3>
+            <h3>4.1 深度案例推演：肝脏风险的“双盲验证”</h3>
             <p><strong>假设用户 A：</strong>35岁男性，互联网高管。</p>
-            <div style="background:white; padding:15px; border-radius:4px; margin-bottom:15px; border-left:2px solid #ccc;">
+            <div style="background:white; padding:20px; border-radius:4px; margin-bottom:15px; border:1px solid #eee;">
                 <p><strong>1. 基因检测（西医/物质）：</strong><br>
                 发现 <i>ALDH2</i>（乙醛脱氢酶）突变，酒精代谢能力极差。肝脏解毒功能评级：<strong>C (脆弱)</strong>。<br>
-                <small>现状：只要不酗酒、不乱吃药，平时体检肝功能正常。（隐患未发）</small></p>
+                <small>现状：只要不酗酒、不乱吃药，平时体检肝功能正常。<strong>（隐患未发）</strong></small></p>
                 
                 <p><strong>2. 八字排盘（玄学/能量）：</strong><br>
                 日主甲木，生于酉月（金旺），且八字中金气极盛。<br>
-                <small>推演：2028年（戊申年），流年又是强金。组成“三金克一木”的绝杀局。（引爆点）</small></p>
+                <small>推演：2028年（戊申年），流年又是强金。组成“三金克一木”的绝杀局。<strong>（引爆点）</strong></small></p>
             </div>
             
             <p><strong>NextMove 融合结论：</strong></p>
@@ -458,30 +494,14 @@
             <p><strong>行动指南：</strong>2028年全年绝对禁酒，拒绝任何非必要药物，立春前开始服用护肝补剂。</p>
         </div>
 
-        <h3>3.2 互相推动学科发展</h3>
+        <h3>4.2 互相推动学科发展</h3>
         <ul>
             <li><strong>玄学指导科学（Chronobiology）：</strong>现在的医学不知道为什么某些遗传病会在特定年份发作。NextMove 的大数据可能揭示：<strong>“特定基因突变的活跃期，与干支历法的五行生克存在统计学显著相关。”</strong> 这将开启“时间生物学”的新篇章。</li>
             <li><strong>科学验证玄学（Evidence-Based Metaphysics）：</strong>如果我们发现：八字里“火炎土燥”的人，在血液检测中普遍存在 <strong>炎症因子（IL-6, CRP）高表达</strong>。这将直接证实：<strong>八字不是迷信，而是古人对人体生化状态的宏观描述。</strong></li>
         </ul>
     </section>
 
-    <!-- 第四部分：对人类的价值 -->
-    <section>
-        <h2>4. 对人类的价值与贡献 (Value to Humanity)</h2>
-        <p>这不仅仅是一门生意，这是对人类生命管理模式的重构。</p>
-        
-        <h3>4.1 实现真正的“治未病” (True Preventive Medicine)</h3>
-        <p>中医讲“治未病”，但长期缺乏量化标准。Bio-Meta 模型让“治未病”变得<strong>有据可依、有钟可查</strong>。人类第一次可以手握一张<strong>“生命排雷地图”</strong>，精准地知道在人生的第 32 年、第 45 年分别要避开哪些具体的生物学地雷。</p>
-        
-        <h3>4.2 缓解“不确定性焦虑” (Anxiety Reduction)</h3>
-        <p>现代人最大的焦虑来自“未知的恐惧”。基因报告告诉你“你有病”让你恐慌；算命告诉你“你有灾”让你无助。</p>
-        <p><strong>NextMove 告诉你：</strong>“灾难的原理是基因（可测），灾难的时间是八字（可算），且这里有<strong>避难方案</strong>（可控）。”这是给人类最大的心理抚慰——掌控感。</p>
-        
-        <h3>4.3 文明断层的弥合 (Civilization Bridge)</h3>
-        <p>我们正在尝试用<strong>最前沿的生物技术（Western Tech）</strong>去翻译和验证<strong>最古老的东方智慧（Eastern Wisdom）</strong>。如果成功，这将证明人类文明殊途同归：<strong>古人内观到的“气”，就是现代人显微镜下的“波”与“码”。</strong></p>
-    </section>
-
-    <!-- 第五部分：商业生态 -->
+    <!-- 5. 商业生态 -->
     <section>
         <h2>5. 商业生态与变现路径 (Commercial Ecosystem)</h2>
         <p>Bio-Meta 的商业价值在于构建高净值人群的“生命管理入口”。</p>
@@ -518,22 +538,12 @@
             <li><strong>场景：</strong>系统推算出用户明年“土多水埋”（肾脏风险大）。</li>
             <li><strong>变现：</strong>精准推送高端体检机构的“肾脏深度筛查套餐”。转化率极高。</li>
         </ul>
-
-        <h3>5.3 定制化功能性食品/补剂 (Precision Supplements)</h3>
-        <ul>
-            <li><strong>产品：</strong>“五行定制补剂包”。针对八字木弱且基因解毒差的用户，定制 2028 年特供护肝包。</li>
-            <li><strong>价值：</strong>将低频算命转化为高频电商复购。</li>
-        </ul>
-        
-        <h3>5.4 B端数据资产化</h3>
-        <p>为保险公司提供更精准的精算模型；为婚恋平台提供基于“基因+命理”的顶级匹配服务。</p>
     </section>
 
-    <!-- 第六部分：落地路线 -->
+    <!-- 6. 落地路线 -->
     <section>
         <h2>6. 具体落地路线图 (Operational Roadmap)</h2>
-        <p>从概念到临床的“三步走”战略。</p>
-
+        
         <h3>6.1 与【医学】的结合：从“体检”切入</h3>
         <ol>
             <li><strong>Phase 1 (筛选):</strong> 利用八字算法扫描所有用户，找出明年“日主受克”的高危人群。</li>
@@ -578,6 +588,44 @@
     </section>
 
 </div>
+
+<script>
+    // JS Logic for the Matrix Interactivity
+    function showDetail(q) {
+        const panel = document.getElementById('detail-panel');
+        let title = "";
+        let content = "";
+
+        if(q === 1) {
+            title = "象限一：同卵双胞胎 (The Mirror Lives)";
+            content = `<p><strong>现象：</strong>他们不仅长得像，人生的大节点（如结婚年份、生病年份）往往惊人同步。</p>
+                       <p><strong>NextMove 观点：</strong>这是因为“硬件”和“软件”都一样。唯一的变量是“微调”——比如哥哥先出生几分钟，在紫微斗数中命宫可能不同；或者弟弟去了国外（地理环境变了），导致应期程度不同。</p>`;
+        } else if (q === 2) {
+            title = "象限二：时空孪生者 (The Time Twins)";
+            content = `<p><strong>现象：</strong>和你同年同月同日同时生的人，可能是亿万富翁，也可能是乞丐。</p>
+                       <p><strong>NextMove 观点：</strong>这是八字最大的“Bug”，也是基因最大的“机会”。八字只规定了“此时有雨”，但基因（阶层/体质）决定了你是“有伞”还是“裸奔”。<br>我们的价值在于：<strong>结合你的真实硬件（基因/现状），重新计算那场雨对你的真实伤害。</strong></p>`;
+        } else if (q === 3) {
+            title = "象限三：克隆体悖论 (The Clone Paradox)";
+            content = `<p><strong>假设：</strong>我们克隆一个你，但是让他晚出生 10 年。</p>
+                       <p><strong>推演：</strong>虽然基因完全一样，但他的人生剧本（八字）完全变了。你 30 岁走财运发了财，他 30 岁可能走杀运破了产。<br><strong>结论：</strong>命理学（时间）对命运具有“否决权”。</p>`;
+        } else if (q === 4) {
+            title = "象限四：芸芸众生 (The Crowd)";
+            content = `<p>绝大多数人处于这个象限。基因不同，八字也不同。<br>我们需要同时通过<strong>基因测序</strong>了解底牌，通过<strong>八字排盘</strong>了解时机，才能给出最优解。</p>`;
+        }
+
+        // Keep the original analogy text but prepend the new detail
+        const analogy = `<div class="analogy-text" style="margin-top:20px; padding-top:20px; border-top:1px dashed #ddd;">
+            <p><strong>深度隐喻：手机与系统</strong></p>
+            <p><strong>基因 (Genes) 是手机硬件：</strong> 决定了你是 iPhone 15 Pro Max（身体好、智商高）还是 诺基亚 3310（身体硬朗但算力低）。</p>
+            <p><strong>八字 (Bazi) 是操作系统的时间轴：</strong> 决定了系统会在 2028 年运行“高负载游戏（七杀攻身）”。</p>
+            <p><strong>同八字不同基因（象限二）：</strong><br>
+            iPhone（基因好）发烫但抗住了（事业升级）；诺基亚（基因差）直接死机（猝死）。<br>
+            <strong>结论：</strong>最终命运 = (基因承载力) × (八字运势压强)</p>
+        </div>`;
+
+        panel.innerHTML = `<div class="detail-title">${title}</div><div class="analogy-text">${content}</div>${analogy}`;
+    }
+</script>
 
 <footer>
     <p>NextMove 战略实验室 | 观棋不语，落子无悔</p>
